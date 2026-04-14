@@ -1,0 +1,67 @@
+<?php
+$current_page = isset($_GET['page']) ? $_GET['page'] : '';
+$manage_pages = ['medical_screening', 'validated_list'];
+$is_manage_active = in_array($current_page, $manage_pages);
+?>
+
+<script>
+    (function() {
+        // Using the same key to keep behavior consistent across the system
+        const manageState = localStorage.getItem("manageMenuOpen");
+        
+        if (manageState === "true") {
+            // Force the menu to stay open regardless of PHP logic
+            document.write('<style>#manageSubmenu { display: block !important; }</style>');
+        } else if (manageState === "false") {
+            // Force the menu to stay closed regardless of PHP logic
+            document.write('<style>#manageSubmenu { display: none !important; }</style>');
+        }
+    })();
+</script>
+
+<div class="sidebar">
+    <div class="sidebar-header" style="text-align: center; padding: -10px 15px;">
+        <img src="../uploads/mswdo.jpg" alt="Logo" style="width: 60px; height: 60px; border-radius: 12px; margin-bottom: 10px; object-fit: cover;">
+        <h3 style="margin: 0; font-size: 16px; line-height: 1.2;">PWD Record <br> Medical Office</h3>
+        <p style="font-size: 10px; margin-top: 10px; color: #ffffff; opacity: 0.9; font-weight: 400; letter-spacing: 0.3px; line-height: 1.2;">
+            Municipal Social Welfare Development Office <br> 
+            <span style="display: inline-block; margin-top: 1px;">of E.B. Magalona</span>
+        </p>
+    </div>
+
+    <hr style="margin: 10px 20px; border: 0; border-top: 1px solid rgba(252, 252, 252, 0.2);">
+    
+    <ul>
+        <li class="<?= ($current_page == 'doctor_dashboard') ? 'active' : '' ?>">
+            <a href="index.php?page=doctor_dashboard">
+                <i class="fas fa-chart-line"></i> Information Hub
+            </a>
+        </li>
+        
+        <li class="<?= $is_manage_active ? 'parent-active' : '' ?>">
+            <a href="javascript:void(0)" class="manage-toggle" id="manageBtn">
+                <i class="fas fa-tasks"></i> 
+                <span>Manage</span> 
+                <span id="manageArrow"><?= $is_manage_active ? '▼' : '▶' ?></span>
+            </a>
+            <ul class="submenu" id="manageSubmenu" style="display: <?= $is_manage_active ? 'block' : 'none' ?>;">
+                <li class="<?= ($current_page == 'medical_screening') ? 'active' : '' ?>">
+                    <a href="index.php?page=medical_screening">
+                        <i class="fas fa-stethoscope"></i> For Examination
+                    </a>
+                </li>
+                <li class="<?= ($current_page == 'validated_list') ? 'active' : '' ?>">
+                    <a href="index.php?page=validated_list">
+                        <i class="fas fa-clipboard-check"></i> Validated Records
+                    </a>
+                </li>
+            </ul>
+        </li>
+        
+        <li>
+            <a href="../logout.php">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+</div>
